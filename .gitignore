@@ -11,3 +11,5 @@ __pycache__/
 
 # 盲测原始凭证（时间戳截图/拍照）可按小组需要决定是否入库
 results/blind_test_evidence.*
+
+*.miora
