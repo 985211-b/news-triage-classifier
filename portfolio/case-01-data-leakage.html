@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<title>个人求职作品集案例页 · 数据与防泄漏</title>
+<style>
+@page{size:A4;margin:12mm 13mm}
+*{box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:#1f2937;font-size:9.4px;line-height:1.55;margin:0}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1e40af;padding-bottom:8px;margin-bottom:10px}
+.hd h1{font-size:17px;margin:0 0 3px;color:#111827;letter-spacing:.3px}
+.hd .sub{font-size:10px;color:#4b5563}
+.tag{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:20px;padding:3px 10px;font-size:9px;font-weight:600;white-space:nowrap}
+h2{font-size:10.5px;color:#1e40af;margin:0 0 5px;padding-left:7px;border-left:3px solid #2563eb;line-height:1.2}
+section{margin-bottom:9px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box{background:#f8fafc;border:1px solid #e5e7eb;border-radius:7px;padding:7px 9px}
+.box b{color:#111827}
+.muted{color:#6b7280}
+.flow{display:flex;align-items:stretch;gap:5px}
+.node{flex:1;background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:6px 7px;text-align:center}
+.node .t{font-weight:700;color:#1e40af;font-size:9.6px;display:block;margin-bottom:2px}
+.node.human{background:#ecfdf5;border-color:#a7f3d0}
+.node.human .t{color:#047857}
+.node small{color:#4b5563;line-height:1.4;display:block}
+.arrow{align-self:center;color:#94a3b8;font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:5px}
+.k{background:#f8fafc;border:1px solid #e5e7eb;border-top:3px solid #2563eb;border-radius:6px;padding:6px 7px}
+.k .n{font-size:15px;font-weight:800;color:#1e40af;line-height:1.1}
+.k .l{font-size:8.5px;color:#4b5563;margin-top:2px}
+.star{background:#f8fafc;border:1px solid #e5e7eb;border-radius:7px;padding:7px 9px}
+.star div{margin:2px 0}
+.star em{font-style:normal;font-weight:700;color:#1e40af;display:inline-block;width:42px}
+.demo{display:flex;gap:10px;align-items:center;background:#f8fafc;border:1px solid #e5e7eb;border-radius:7px;padding:7px 9px}
+.qr{width:52px;height:52px;background:#fff;border:1px dashed #94a3b8;border-radius:5px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:7.5px;color:#6b7280;flex:none}
+a{color:#1e40af}
+.foot{margin-top:8px;padding-top:6px;border-top:1px solid #e5e7eb;color:#9ca3af;font-size:8px;line-height:1.4}
+</style></head><body>
+
+<div class="hd">
+ <div><h1>个人求职作品集案例页 · 内容策略运营 / 数据编辑</h1>
+ <div class="sub">新闻选题潜力初筛分类器（3 人组）　|　本人模块：数据清洗、防泄漏打标与切分　|　姓名：【本人填写】</div></div>
+ <div class="tag">投递岗位定向版 · 01</div>
+</div>
+
+<section><h2>1　对标岗位与业务痛点</h2>
+<div class="grid2"><div class="box">
+<b>目标岗位</b>：内容策略运营 / 新媒体选题策划（内容日历与选题规划）。
+<b>真实 JD 依据</b>：BOSS 直聘「内容运营」明确要求「每周输出选题规划……跟踪曝光、爆文率，持续优化内容方向」（<a href="https://www.zhipin.com/job_detail/328c401705375ba50nd-2tq1E1NQ.html">来源</a>）；「小红书内容运营」要求「选题策划 + 数据驱动，追踪账号数据及时调整产出方向」（<a href="https://yscm.sicau.edu.cn/info/1033/21451.htm">来源</a>）。
+</div><div class="box">
+<b>业务决策难题</b>：资讯垂类账号每日产出密集，编辑难以在发布前判断「哪条选题值得投入采编资源」；若直接拿点赞/播放等发布后数据做特征，线上线下口径错位，离线指标再高也无法指导发布前决策，并会造成数据泄漏。
+</div></div></section>
+
+<section><h2>2　系统方案与人机分工</h2>
+<div class="flow">
+ <div class="node"><span class="t">输入 X（发布前可得）</span><small>标题 / 简介 / 标签<br>账号此前历史中位数与发文节奏<br>发布时段、时长、封面图像</small></div>
+ <div class="arrow">→</div>
+ <div class="node"><span class="t">分类器初筛（L3）</span><small>三档定序：低效 0 / 常规 1 / 爆款 2<br>输出档位 + 开发集 OOF 校准阈值<br>附分组风险提示</small></div>
+ <div class="arrow">→</div>
+ <div class="node human"><span class="t">编辑人工拍板</span><small>突发、公共利益、伦理合规<br>一律人工复核<br>模型仅作优先级参考</small></div>
+</div></section>
+
+<section><h2>3　可核查的量化实证（锁死测试集 402 条）</h2>
+<div class="kpi">
+ <div class="k"><div class="n">1326</div><div class="l">有效打标作品 / 7 位 UP 主<br>原始 1905 → 清洗 1594</div></div>
+ <div class="k"><div class="n">+0.204</div><div class="l">Macro-F1 增益<br>多数类 0.208 → L3 0.412</div></div>
+ <div class="k"><div class="n">0.297 / 0.400</div><div class="l">爆款档 Precision / Recall<br>38/128 · 38/95</div></div>
+ <div class="k"><div class="n">90 / 57</div><div class="l">误报 / 漏报（爆款口径）<br>402 条中需人工关注 147 条</div></div>
+</div>
+<div class="box"><b>口径与防泄漏</b>：按账号内部时间切分，前 70%（924 条）开发、后 30%（402 条）锁死，测试集 SHA256 <code>22d6936b…</code> 锁定；点赞/评论/收藏/播放/弹幕与 heat_score 仅用于构造 y，严禁入模；稳定观察窗 ≥30 天，此前历史不足 20 条不参与打标。相对简单基线（L0 多数类）增益与混淆矩阵均可在仓库一键复算。</div></section>
+
+<section><h2>4　本人独立攻克的关键难题（STAR）</h2>
+<div class="star">
+<div><em>S 情境</em>7 位 UP 主体量差距极大（历史播放中位数从 1,150 到 657,010，约 570 倍），初版用绝对互动量分档会把大号常规内容全判成爆款、小号爆款全判成低效，且新作品未满观察窗会污染标签。</div>
+<div><em>T 任务</em>设计一套跨账号可比、只用发布前信息、能适应账号流量漂移的标签口径与切分方案。</div>
+<div><em>A 行动</em>改用「相对同账号此前历史中位数的 log2 倍率」加权（点赞 0.40 / 评论 0.30 / 收藏 0.30），以该条发布前最近 60 条 score 的 Q25/Q75 自适应切三档；剔除未满 30 天观察窗与互动全 0 内容，设「此前 ≥20 条」冷启动门槛；按账号内时间前后切分并锁定测试集哈希。</div>
+<div><em>R 结果</em>1905 条原始采集清洗为 1594 条、有效打标 1326 条（低效 404 / 常规 611 / 爆款 311），跨账号标签口径统一且完全可核查；实测明确业务边界——日更栏目模板文本信号弱、账号定位调整或改版期须由编辑重新校准历史基准，不可直接沿用旧模型。</div>
+</div></section>
+
+<section><h2>5　实机演示入口</h2>
+<div class="demo"><div class="qr">录屏后<br>粘贴二维码</div>
+<div><b>交互演示页</b>：随仓库附 <code>portfolio/demo.html</code>（本地打开即可输入选题，实时输出三档判断、判断依据与人工复核风险提示）。<br>
+<b>演示短片</b>：45–60 秒实机录屏，文件名 <code>portfolio/实机演示_60秒.mp4</code>（待本人录制后放入同目录并替换二维码）；如部署在线页则同时附体验链接。<br>
+<b>一键复现</b>：<code>python scripts/14_model_v2.py</code>；研究包见 <code>DATA_CARD.md</code> / <code>MODEL_CARD.md</code> / <code>实验报告_v2.html</code>。</div></div></section>
+
+<div class="foot">诚信声明：本页全部数字来自小组真实锁死测试集评测与报告，未虚构或夸大；20 条纯人工 vs 模型辅助盲测须由本人独立作答并留存时间戳凭证后方可补入。※ 本页 STAR 依据小组公开记录整理为草稿，投递前请本人核对并补写亲历细节与署名。</div>
+</body></html>

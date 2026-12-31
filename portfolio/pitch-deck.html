@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<title>上线评估路演文稿 · 新闻选题潜力初筛分类器</title>
+<style>
+@page{size:297mm 167mm;margin:0}
+*{box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:#1f2937;margin:0;font-size:12px;line-height:1.55}
+.slide{width:297mm;height:167mm;padding:13mm 16mm;background:#fff;page-break-after:always;position:relative;display:flex;flex-direction:column}
+.slide:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #1e40af;padding-bottom:6px;margin-bottom:12px}
+.top .kicker{font-size:10px;color:#1e40af;font-weight:700;letter-spacing:1px}
+.top h1{font-size:25px;margin:4px 0 0;color:#111827;letter-spacing:.3px}
+.top .pg{font-size:11px;color:#9ca3af}
+h2{font-size:14px;color:#1e40af;margin:0 0 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.box{background:#f8fafc;border:1px solid #e5e7eb;border-radius:9px;padding:11px 13px}
+.box h3{margin:0 0 6px;font-size:13px;color:#111827}
+.box p{margin:4px 0;font-size:11.5px}
+.hl{background:#eff6ff;border:1px solid #bfdbfe}
+.verdict{background:#fffbeb;border:1px solid #fcd34d;border-left:5px solid #d97706;border-radius:9px;padding:14px 16px;margin-top:10px}
+.verdict .big{font-size:22px;font-weight:800;color:#b45309;margin-bottom:4px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:10px 0}
+.k{background:#f8fafc;border:1px solid #e5e7eb;border-top:3px solid #2563eb;border-radius:8px;padding:10px 12px}
+.k .n{font-size:21px;font-weight:800;color:#1e40af;line-height:1.15}
+.k .l{font-size:10.5px;color:#4b5563;margin-top:3px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:6px 0}
+th{background:#eff6ff;color:#1e40af;text-align:left}
+th,td{padding:6px 8px;border-bottom:1px solid #e5e7eb}
+td:first-child{font-weight:600}
+.flow{display:flex;align-items:stretch;gap:8px;margin:10px 0}
+.node{flex:1;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:10px 9px;text-align:center}
+.node .t{font-weight:700;color:#1e40af;font-size:12.5px;display:block;margin-bottom:4px}
+.node.human{background:#ecfdf5;border-color:#a7f3d0}
+.node.human .t{color:#047857}
+.node.stop{background:#fef2f2;border-color:#fecaca}
+.node.stop .t{color:#b91c1c}
+.node small{color:#4b5563;line-height:1.45;display:block;font-size:10.5px}
+.arrow{align-self:center;color:#94a3b8;font-weight:700;font-size:18px}
+.tag{display:inline-block;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:14px;padding:2px 8px;font-size:10px;font-weight:600;margin-right:5px}
+.tag.red{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.tag.green{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+a{color:#1e40af}
+.foot{position:absolute;left:16mm;right:16mm;bottom:7mm;border-top:1px solid #e5e7eb;padding-top:5px;font-size:9.5px;color:#9ca3af;display:flex;justify-content:space-between}
+ul{margin:5px 0;padding-left:18px}
+li{margin:3px 0}
+code{background:#f3f4f6;padding:1px 5px;border-radius:4px;font-size:10.5px}
+</style></head><body>
+
+<!-- 1 -->
+<div class="slide">
+ <div class="top"><div><div class="kicker">上线评估决策简报 · 面向新闻室主编 / 业务负责人</div><h1>一页上线结论</h1></div><div class="pg">01 / 08</div></div>
+ <div class="grid2">
+  <div class="box"><h3>项目与对标真实岗位</h3>
+   <p><b>项目</b>：新闻选题潜力初筛分类器（B 站新闻/财经/时政垂类，发布前预测同账号历史相对热度三档：0 低效 / 1 常规 / 2 爆款）。</p>
+   <p><b>对标岗位与 JD 来源</b>：</p>
+   <ul>
+    <li>内容策略运营 / 选题策划 — <a href="https://www.zhipin.com/job_detail/328c401705375ba50nd-2tq1E1NQ.html">BOSS 直聘「内容运营」</a>：每周输出选题规划、跟踪爆文率优化方向</li>
+    <li>AI 策略产品经理 — <a href="https://www.liepin.com/a/81087093.shtml">猎聘「AI 策略产品经理（机审&内容治理）」</a>：准确率/召回率与治理效率闭环</li>
+    <li>内容质量治理 / 数据编辑 — <a href="https://jinliqiuzhi.com/jobs/1214761.html">淘天「AI 审核/标注产品经理」</a>：人机协同与结果回流</li>
+   </ul>
+  </div>
+  <div class="box"><h3>成员分工（3 人组）</h3>
+   <table><tr><th>成员</th><th>独立负责模块</th></tr>
+   <tr><td>成员 A</td><td>采集清洗、相对历史倍率打标、防泄漏时间切分</td></tr>
+   <tr><td>成员 B</td><td>阶梯特征工程、开发集 OOF 代价阈值搜索</td></tr>
+   <tr><td>成员 C</td><td>封面视觉人工复核、分组误差审计与边界禁区</td></tr></table>
+   <p style="margin-top:8px"><b>数据规模</b>：原始 1905 → 清洗 1594 → 有效打标 1326 条，7 位 UP 主；开发 924 / 锁死测试 402（SHA256 <code>22d6936b…</code> 锁定）。</p>
+  </div>
+ </div>
+ <div class="verdict"><div class="big">三选一判断：仅限小范围试用</div>
+ <div><b>核心理由</b>：L3 相对多数类基线有真实增益（Macro-F1 0.208→0.412，+0.204），但爆款档精确率仅 0.297——128 条爆款预警中 90 条为误报，强情绪标题误报率 0.417，且 20 条人机盲测凭证尚未完成，现阶段不足以支撑自动放行或全量上线。</div></div>
+ <div class="foot"><span>数据来源：小组锁死测试集（402 条）· 实验报告_v2.html / MODEL_CARD.md</span><span>2026-12-31</span></div>
+</div>
+
+<!-- 2 -->
+<div class="slide">
+ <div class="top"><div><div class="kicker">工作流改造</div><h1>引入工具前后的业务链路</h1></div><div class="pg">02 / 08</div></div>
+ <h2>改造前：全人工经验初筛</h2>
+ <div class="flow">
+  <div class="node"><span class="t">选题池</span><small>账号当日投稿 / 热点线索<br>标题、封面、账号历史</small></div><div class="arrow">→</div>
+  <div class="node human"><span class="t">编辑逐条阅读判断</span><small>凭经验估热度与新闻价值<br>每条均需完整人工阅看</small></div><div class="arrow">→</div>
+  <div class="node human"><span class="t">编辑拍板排期</span><small>决定立项 / 改标题 / 放弃<br>无量化分级依据</small></div>
+ </div>
+ <h2>改造后：分类器初筛 + 编辑拍板（人机分工）</h2>
+ <div class="flow">
+  <div class="node"><span class="t">发布前输入 X</span><small>标题/简介/标签 + 账号此前历史<br>时段、时长、封面 40 维特征<br><b>不含任何发布后互动指标</b></small></div><div class="arrow">→</div>
+  <div class="node"><span class="t">L3 分类器初筛</span><small>三档定序 + 代价阈值 t1=0.0, t2=-0.4<br>输出档位、判断依据与子群体风险提示</small></div><div class="arrow">→</div>
+  <div class="node stop"><span class="t">必须停下来的节点</span><small>编辑人工拍板：强情绪降权<br>突发/公共利益/合规一律人工<br>高价值选题优先复核</small></div>
+ </div>
+ <div class="box hl"><b>边界声明</b>：分类器只输出「优先级参考 + 风险提示」，不自动决定立项、标题定稿或发布时段；所有发布前可得信息以外的点赞、评论、收藏、播放、弹幕仅用于事后构造标签 y，严禁进入 X。</div>
+ <div class="foot"><span>标注：蓝色 = 机器初筛节点；红色 = 强制人工拍板节点</span><span>02 / 08</span></div>
+</div>
+
+<!-- 3 -->
+<div class="slide">
+ <div class="top"><div><div class="kicker">决策硬证据</div><h1>两条经得起追问的量化结果</h1></div><div class="pg">03 / 08</div></div>
+ <div class="box"><h3>证据一：相对简单基线的真实增益（同一锁死测试集 402 条）</h3>
+ <table><tr><th>档位</th><th>Accuracy</th><th>Macro-F1</th><th>Kappa</th><th>Spearman</th><th>相对 L0 增益</th></tr>
+ <tr><td>L0 多数类（最笨基线）</td><td>0.455</td><td>0.208</td><td>0.000</td><td>0.000</td><td>—</td></tr>
+ <tr><td>L1 仅上下文</td><td>0.348</td><td>0.308</td><td>0.125</td><td>0.293</td><td>+0.100</td></tr>
+ <tr><td>L2 上下文 + 标题</td><td>0.386</td><td>0.385</td><td>0.067</td><td>0.219</td><td>+0.177</td></tr>
+ <tr><td><b>L3 上下文 + 标题 + 封面（选定模型）</b></td><td><b>0.413</b></td><td><b>0.412</b></td><td><b>0.103</b></td><td><b>0.288</b></td><td><b>+0.204</b></td></tr>
+ <tr><td>L4 全文 + 封面（参考上限）</td><td>0.453</td><td>0.453</td><td>0.180</td><td>0.314</td><td>+0.245</td></tr></table>
+ <p style="margin:2px 0 0;font-size:10.5px;color:#6b7280">开发集 5 折 CV5 = 0.482±0.012；所有向量器、Scaler、PCA 与阈值仅在开发集拟合，锁死集只评估一次。</p></div>
+ <div class="box" style="margin-top:10px"><h3>证据二：选定阈值下的误报与漏报条数 → 折算人工复核工作量</h3>
+ <div class="kpi" style="margin:6px 0">
+  <div class="k"><div class="n">38 / 128</div><div class="l">爆款 Precision<br>128 条预警中仅 38 条真爆款</div></div>
+  <div class="k"><div class="n">90 条</div><div class="l">误报（非爆款判爆款）<br>编辑需回筛的比例 90/128 = 70.3%</div></div>
+  <div class="k"><div class="n">57 条</div><div class="l">漏报（真爆款未判爆款）<br>爆款 Recall 38/95 = 0.400</div></div>
+  <div class="k"><div class="n">147 / 402</div><div class="l">需人工关注条目<br>误报+漏报 = 36.6%</div></div>
+ </div>
+ <p style="margin:2px 0 0;font-size:10.5px;color:#6b7280">岗位代价矩阵 [[0,1,2],[1,0,1],[4,3,0]]；阈值 t1=0.0、t2=-0.4 使 OOF 期望代价由 0.8041 降至 0.7641；测试集期望代价 0.9478 vs 多数类 1.0174。折算以 402 条真实测试样本为口径，未虚构日均业务量。</p></div>
+ <div class="foot"><span>混淆矩阵与 P/R 分子分母详见 MODEL_CARD.md 与 实验报告_v2.html</span><span>03 / 08</span></div>
+</div>
+
+<!-- 4 -->
+<div class="slide">
+ <div class="top"><div><div class="kicker">高风险失效与止损</div><h1>一例真实误报与对应的止损规则</h1></div><div class="pg">04 / 08</div></div>
+ <div class="grid2">
+  <div class="box"><h3>真实错例（锁死测试集）</h3>
+   <p><span class="tag red">误报·高估</span> UP 主：郎咸平讲实话</p>
+   <p><b>标题</b>：「一场全球加息风暴，没有任何人能够独善其身！」</p>
+   <p><b>真实档位 1（常规）→ 预测 2（爆款）</b>；相对热度 <code>-0.6884</code>（低于该账号此前历史中位数）。</p>
+   <p><b>错因归类</b>：强冲突 / 绝对化措辞诱导高估。</p>
+   <p style="color:#b91c1c"><b>放任上线的业务后果</b>：编辑按「爆款」投入额外事实核查、封面与排期资源，发布后实际低于账号历史基线；此类在强情绪群体中误报率高达 0.417（25/60），会持续挤占采编工位、稀释真正高价值选题。</p>
+  </div>
+  <div class="box"><h3>人工止损办法（已写入规则）</h3>
+   <ul>
+    <li><b>强制复核</b>：模型输出「爆款」的 128 条预警全部进入编辑确认队列，不得自动排期。</li>
+    <li><b>反向校验</b>：相对热度为负却判 2 的样本强制人工复核，阻断「文本很猛但账号内热度不足」的高估。</li>
+    <li><b>群体降权</b>：强情绪 / 悬念表达群体降低模型采纳权重，采纳前须由编辑二次判断。</li>
+    <li><b>漏报兜底</b>：对社会民生与公共价值线索设人工优先复核位，弥补 57 条漏报。</li>
+    <li><b>结果回流</b>：编辑改判写入错例库，季度复标时纳入训练集与审计样本。</li>
+   </ul>
+  </div>
+ </div>
+ <div class="box hl" style="margin-top:10px"><b>盲信风险提示</b>：模型建议仅作优先级参考。20 条「纯人工 vs 模型辅助」盲测须由成员独立作答并保留时间戳原始凭证后方可量化人机偏差，当前不填报未经实测的盲测准确率或耗时变化。</div>
+ <div class="foot"><span>错例来源：实验报告_v2.html 第六节（24 条抽查错例归类）</span><span>04 / 08</span></div>
+</div>
+
+<!-- 5 -->
+<div class="slide">
+ <div class="top"><div><div class="kicker">适用范围与禁区</div><h1>分组审计划定的可靠区与禁用区</h1></div><div class="pg">05 / 08</div></div>
+ <table><tr><th>审计维度</th><th>子群体</th><th>n</th><th>误报数 / FPR</th><th>漏报数 / FNR</th><th>爆款精确率</th></tr>
+ <tr><td>表达风格</td><td>平实表达</td><td>313</td><td>65 / 0.263</td><td>39 / 0.591</td><td>0.293</td></tr>
+ <tr><td>表达风格</td><td><b>强情绪 / 悬念表达</b></td><td>89</td><td><b>25 / 0.417</b></td><td>18 / 0.621</td><td>0.306</td></tr>
+ <tr><td>议题热度</td><td>民生 / 非热门议题</td><td>210</td><td>43 / 0.253</td><td>22 / 0.550</td><td>0.295</td></tr>
+ <tr><td>议题热度</td><td>热门宏观 / 国际议题</td><td>192</td><td>47 / 0.343</td><td>35 / 0.636</td><td>0.298</td></tr>
+ <tr><td>账号体量</td><td>中体量（1 万~10 万）</td><td>363</td><td>90 / 0.336</td><td>57 / 0.600</td><td>0.297</td></tr>
+ <tr><td>账号体量</td><td>大体量（中位播放≥10 万）</td><td><b>2</b></td><td>0 / 0.000</td><td>0 / 0.000</td><td>0.000</td></tr>
+ <tr><td>账号体量</td><td>小体量（&lt;1 万）</td><td><b>37</b></td><td>0 / 0.000</td><td>0 / 0.000</td><td>0.000</td></tr></table>
+ <div class="grid3" style="margin-top:8px">
+  <div class="box"><h3><span class="tag green">相对可用</span></h3><p>中体量账号、平实表达、民生/非热门议题的发布前初筛排序；用作编辑优先级参考。</p></div>
+  <div class="box"><h3><span class="tag">降权复核</span></h3><p>强情绪/悬念表达（FPR 0.417）、热门宏观/国际议题（FPR 0.343）；所有子群体 FNR 均偏高，高价值线索须人工兜底。</p></div>
+  <div class="box"><h3><span class="tag red">明确禁区</span></h3><p>突发事件、重大公共利益、伦理与合规风险一律不以模型分数放行或否决；极端体量账号（n=2 / 37）结论不可外推；账号改版期须重校基准。</p></div>
+ </div>
+ <div class="foot"><span>FPR = 非爆款被判爆款比例；FNR = 真爆款未判爆款比例。来源：实验报告_v2.html 第五节</span><span>05 / 08</span></div>
+</div>
+
+<!-- 6 -->
+<div class="slide">
+ <div class="top"><div><div class="kicker">成本与回退</div><h1>运行成本、漂移监测与过期回退预案</h1></div><div class="pg">06 / 08</div></div>
+ <div class="grid2">
+  <div class="box"><h3>运行成本（如实标注口径）</h3>
+   <p><b>模型形态</b>：本地轻量模型（字符/词 TF-IDF + 新闻学结构特征 + 40 维封面视觉经 PCA 降至 10 维 + 有序嵌套分类），无需外部大模型 API，<b>单次调用费为 0</b>。</p>
+   <p><b>复现成本</b>：仓库根目录一条命令 <code>python scripts/14_model_v2.py</code> 可离线复算 402 条测试集全部指标。</p>
+   <p><b>待补实测</b>：线上服务化后的单次 P95 耗时与服务器资源成本尚未压测，须在部署小范围试用前补齐，不得用离线跑分代替线上 SLA。</p>
+   <p><b>人工成本</b>：按当前阈值，402 条中需人工关注 147 条（36.6%），其中 90 条为爆款误报回筛、57 条为漏报兜底。</p>
+  </div>
+  <div class="box"><h3>三个月后的漂移发现与回退</h3>
+   <ul>
+    <li><b>监测指标</b>：每周统计「爆款预警占比」与「编辑改判率」；若改判率持续高于测试集误报比例（90/128 = 70.3%），判定为热点或话术漂移。</li>
+    <li><b>复标节奏</b>：每 3 个月复标 200~300 条新作品，保持相对历史倍率与滚动分位口径不变；新增账号须满足此前 ≥20 条冷启动要求。</li>
+    <li><b>立即回退触发条件</b>：账号定位调整 / 栏目改版、平台推荐机制突变、连续两周改判率超阈、或出现合规相关误放行 → 直接退回纯人工流程，待重新校准基准并复审后再启用。</li>
+    <li><b>版本留痕</b>：每次复标更新锁死测试集 SHA256 并记录新旧版本在同一测试集上的对照，防止静默退化。</li>
+   </ul>
+  </div>
+ </div>
+ <div class="box hl" style="margin-top:10px"><b>当前试用建议</b>：先在 1~2 个中体量、栏目稳定的账号做 2 周影子运行（只记录建议、不参与排期），积累真实改判率后再决定是否扩大。</div>
+ <div class="foot"><span>严禁将离线复现耗时当作线上 SLA；成本数字未实测处均已明示</span><span>06 / 08</span></div>
+</div>
+
+<!-- 7 -->
+<div class="slide">
+ <div class="top"><div><div class="kicker">成员独立贡献</div><h1>每人一句话模块 + 一次关键否决/推翻决策</h1></div><div class="pg">07 / 08</div></div>
+ <table>
+ <tr><th style="width:15%">成员</th><th style="width:38%">独立完成的模块（一句话）</th><th>本学期亲历的一次「推翻初版假设或否决模型建议」</th></tr>
+ <tr><td>成员 A<br><span style="font-weight:400;color:#6b7280">数据与防泄漏</span></td><td>完成 1905→1594→1326 条采集清洗与相对历史倍率打标，建立按账号时间切分与锁死集哈希校验。</td><td><b>推翻「绝对互动量分档」初版</b>：7 位 UP 主历史播放中位数相差约 570 倍，绝对量会让大号常规内容全判爆款；改用「相对同账号此前历史中位数的 log2 倍率 + 60 条滚动 Q25/Q75 自适应切档」。</td></tr>
+ <tr><td>成员 B<br><span style="font-weight:400;color:#6b7280">特征与阈值</span></td><td>搭建 L1–L4 阶梯特征与开发集 5 折 OOF 代价阈值搜索，产出三档对照与期望代价评估。</td><td><b>否决「继续追 Macro-F1」的建议</b>：按代价矩阵把 t2 下调至 -0.4，明知 OOF Macro-F1 由 0.512 降为 0.482（约 0.029），仍换取更高爆款召回，因为漏报代价 3~4 远高于误报 1~2。</td></tr>
+ <tr><td>成员 C<br><span style="font-weight:400;color:#6b7280">多模态与审计</span></td><td>完成 18 张封面人工复核、三维度分组 FPR/FNR 审计、24 条错例归类与编辑人工拍板禁区规则。</td><td><b>否决「封面是爆款主力信号」的初版假设</b>：18/18 特征吻合人眼但只反映账号固定模板身份（如信息差CAP 亮度 0.089~0.093），对同账号单条热度区分度有限，遂将封面降为弱辅助并对强情绪标题降权。</td></tr>
+ </table>
+ <div class="box" style="margin-top:8px"><b>留痕要求</b>：以上每人模块须对应 GitHub 上关联真实 Issue 的独立提交或 PR，并互审他人 PR 提出 ≥1 条数据质量 / 切分 / 指标 / 公平性方面的实质意见；三份《个人求职作品集案例页》由各人基于本人模块独立撰写，雷同按无效处理。</div>
+ <div class="foot"><span>三份差异化案例页草稿见 portfolio/case-01~03，投递前须由本人核对并署名</span><span>07 / 08</span></div>
+</div>
+
+<!-- 8 -->
+<div class="slide">
+ <div class="top"><div><div class="kicker">附页 · 可核查性</div><h1>复现命令、诚信边界与交付清单</h1></div><div class="pg">08 / 08</div></div>
+ <div class="grid2">
+  <div class="box"><h3>一键复现与核查锚点</h3>
+   <p><b>复现命令</b>：<code>python scripts/14_model_v2.py</code></p>
+   <p><b>锁死测试集</b>：402 条，SHA256 <code>22d6936beb2b58445dd8367d1e4f3f611d5c6b68b6a9416f32b770b8e755b577</code></p>
+   <p><b>核心文档</b>：<code>DATA_CARD.md</code> / <code>MODEL_CARD.md</code> / <code>实验报告_v2.html</code></p>
+   <p><b>交付清单</b>：<code>labeled_data.csv</code>（530 行）、<code>封面人工复核记录.csv</code>（18 条）、<code>20条盲测凭证工具.html</code></p>
+   <p><b>仓库</b>：<a href="https://github.com/985211-b/news-triage-classifier">github.com/985211-b/news-triage-classifier</a></p>
+  </div>
+  <div class="box"><h3>尚未完成、不得虚构的事项</h3>
+   <ul>
+    <li><b>20 条纯人工 vs 模型辅助盲测</b>：工具已就绪，但须由成员本人独立作答两阶段并导出时间戳 CSV 凭证，目前无盲测准确率与耗时数据，本简报未填报。</li>
+    <li><b>线上 P95 耗时与服务器成本</b>：待小范围影子运行压测后补入。</li>
+    <li><b>实机 45–60 秒短片</b>：交互演示页 <code>portfolio/demo.html</code> 已附，录屏文件 <code>portfolio/实机演示_60秒.mp4</code> 待录制。</li>
+    <li><b>案例页署名</b>：三份 PDF 为基于公开记录的差异化草稿，投递前须本人核对亲历细节并署名。</li>
+   </ul>
+  </div>
+ </div>
+ <div class="verdict" style="margin-top:12px"><div style="font-size:15px;font-weight:800;color:#b45309">给业务主管的一句话请求</div>
+ <div>批准在 1~2 个中体量稳定账号开展 2 周影子试用，同步完成 20 条盲测凭证与线上耗时压测；在误报率与合规禁区未收敛前，不开放自动排期权限。</div></div>
+ <div class="foot"><span>本简报所有数字均可回溯至锁死测试集评测与公开报告，无虚构</span><span>08 / 08</span></div>
+</div>
+
+</body></html>

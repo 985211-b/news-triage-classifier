@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新闻选题潜力初筛 · 实机演示</title>
+<style>
+:root{--blue:#1e40af;--blue-bg:#eff6ff;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;
+--green:#047857;--green-bg:#ecfdf5;--amber:#b45309;--amber-bg:#fffbeb;--red:#b91c1c;--red-bg:#fef2f2}
+*{box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:var(--text);
+max-width:980px;margin:0 auto;padding:28px 24px 40px;background:#fff;line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--blue);padding-bottom:12px}
+h1{font-size:26px;margin:0;color:#111827}
+.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.badge{background:var(--blue-bg);color:var(--blue);border:1px solid #bfdbfe;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+textarea,select,input[type=text]{width:100%;border:1.5px solid #cbd5e1;border-radius:10px;padding:11px 13px;font-size:15px;font-family:inherit;color:var(--text);background:#fff}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,select:focus,input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg)}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.examples{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.examples span{font-size:12px;color:var(--muted);margin-right:2px}
+button{background:var(--blue-bg);color:var(--blue);border:1px solid #bfdbfe;border-radius:20px;padding:5px 13px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+button:hover{background:#dbeafe}
+.run{margin-top:18px;width:100%;background:var(--blue);color:#fff;border:0;border-radius:11px;padding:14px;font-size:17px;font-weight:700;cursor:pointer}
+.run:hover{background:#1d4ed8}
+#out{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#f8fafc;display:none}
+#out.show{display:block}
+.verdict{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.level{font-size:28px;font-weight:800;padding:6px 18px;border-radius:10px;white-space:nowrap}
+.level.l0{background:#f3f4f6;color:#4b5563}
+.level.l1{background:var(--blue-bg);color:var(--blue)}
+.level.l2{background:var(--green-bg);color:var(--green)}
+.vtxt b{font-size:16px;display:block}
+.vtxt small{color:var(--muted);font-size:12.5px}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.b{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.b h3{margin:0 0 6px;font-size:14px}
+.b ul{margin:0;padding-left:18px;font-size:13px}
+.b li{margin:4px 0}
+.risk{background:var(--red-bg);border:1px solid #fecaca;border-radius:11px;padding:12px 14px;margin-top:12px}
+.risk h3{margin:0 0 5px;color:var(--red);font-size:14px}
+.risk ul{margin:0;padding-left:18px;font-size:13px}
+.risk.light{background:var(--amber-bg);border-color:#fcd34d}
+.risk.light h3{color:var(--amber)}
+.foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+code{background:#f3f4f6;padding:1px 5px;border-radius:4px;font-size:11.5px}
+@media(max-width:700px){.row,.blocks{grid-template-columns:1fr}}
+</style></head><body>
+
+<header>
+ <div><h1>新闻选题潜力初筛 · 实机演示</h1>
+ <div class="sub">发布前输入 → 三档初筛判断 + 判断依据 + 人工复核风险提示（新闻/财经/时政垂类）</div></div>
+ <div class="badge">DEMO · 45–60s 录屏用</div>
+</header>
+
+<label for="title">① 输入 1 条陌生新选题 / 标题</label>
+<textarea id="title" placeholder="例如：某地地铁早高峰增设安检通道，通勤时间延长引发讨论"></textarea>
+
+<div class="row">
+ <div><label for="form">内容形式</label><select id="form"><option>图文</option><option>视频</option><option>短视频</option></select></div>
+ <div><label for="tier">账号体量（发布前历史）</label><select id="tier"><option selected>中体量（1万~10万）</option><option>小体量（&lt;1万）</option><option>大体量（≥10万）</option></select></div>
+ <div><label for="hot">议题类型</label><select id="hot"><option>民生/非热门议题</option><option>热门宏观/国际议题</option><option>日更栏目模板</option></select></div>
+</div>
+
+<div class="examples">
+ <span>一键载入真实样本：</span>
+ <button onclick="load(0)">真实误报示例（强冲突标题）</button>
+ <button onclick="load(1)">真实爆款示例（郎咸平）</button>
+ <button onclick="load(2)">真实爆款示例（信息差CAP）</button>
+ <button onclick="load(3)">陌生新选题（公共安全）</button>
+</div>
+
+<button class="run" onclick="run()">运行初筛 → 输出判断、依据与人工复核风险提示</button>
+
+<div id="out">
+ <div class="verdict">
+  <div id="level" class="level l1">常规(1)</div>
+  <div class="vtxt"><b id="vtitle">初筛结论</b><small id="vsub"></small></div>
+ </div>
+ <div class="blocks">
+  <div class="b"><h3>判断依据（仅用发布前可得信息）</h3><ul id="basis"></ul></div>
+  <div class="b"><h3>阶梯特征贡献与置信度参考</h3><ul id="steps"></ul></div>
+ </div>
+ <div id="risk" class="risk"><h3>人工复核风险提示 · 编辑拍板节点</h3><ul id="risklist"></ul></div>
+</div>
+
+<div class="foot">
+ <b>演示口径（诚信声明）</b>：本页为可解释规则速算演示，新闻学词典、表达风格与分组风险阈值取自小组研究包
+ <code>实验报告_v2.html</code> 与 <code>封面人工复核记录.csv</code>；完整 L3 模型（Macro-F1 0.412 vs 多数类 0.208，402 条锁死测试集）请以
+ <code>python scripts/14_model_v2.py</code> 一键复现为准。本页不显示、不使用任何发布后点赞/播放数据。
+</div>
+
+<script>
+const SAMPLES = [
+ {title:'一场全球加息风暴，没有任何人能够独善其身！',form:'视频',tier:'中体量（1万~10万）',hot:'热门宏观/国际议题',note:'真实样本：真实档位 1（常规）→ L3 误判 2（爆款），相对热度 -0.6884'},
+ {title:'日本遭遇双重暴击，这次没有退路',form:'视频',tier:'中体量（1万~10万）',hot:'热门宏观/国际议题',note:'真实样本：郎咸平讲实话，真实档位 2（爆款）'},
+ {title:'2026年8月11日信息差（早差）超级AI危险。旅游量增价滞。美重磅数据爆冷。高盛大幅上调AI。',form:'视频',tier:'中体量（1万~10万）',hot:'热门宏观/国际议题',note:'真实样本：信息差CAP，真实档位 2（爆款），固定黑底黄字封面模板'},
+ {title:'某地地铁早高峰增设安检通道，通勤时间延长引发乘客讨论',form:'图文',tier:'中体量（1万~10万）',hot:'民生/非热门议题',note:'陌生新选题：用于演示完整输入输出链路'}
+];
+function load(i){const s=SAMPLES[i];document.getElementById('title').value=s.title;document.getElementById('form').value=s.form;document.getElementById('tier').value=s.tier;document.getElementById('hot').value=s.hot;run(s.note);}
+const NEWS=['就业','监管','资本','安全','风险','政策','通胀','加息','关税','事故','教育','医疗','住房','通勤','民生','国际','地缘','数据','爆冷','危险','暴击','退路','无归','收割','风暴'];
+const STRONG=['！','?','？','最','第一','全部','没有','任何','一定','注定','彻底','超级','绝对','暴击','退路','收割','独善其身','双重'];
+const PUBLIC=['突发','事故','安全','救援','未成年','公共','监管','政策','抗议','罢工','灾害','疫情','安检','通勤'];
+const DAILY=['早差','早餐','日报','早报','【','每日','速览'];
+function run(note){
+ const t=document.getElementById('title').value.trim();
+ if(!t){document.getElementById('title').focus();return;}
+ const tier=document.getElementById('tier').value, hot=document.getElementById('hot').value, form=document.getElementById('form').value;
+ const hits=NEWS.filter(w=>t.includes(w)), strong=STRONG.filter(w=>t.includes(w));
+ const isDaily=DAILY.some(w=>t.includes(w))||hot==='日更栏目模板';
+ let score=0;
+ score+=Math.min(hits.length,5)*1.4;
+ score+=Math.min(strong.length,4)*0.9;
+ if(t.length>=25)score+=1.0;
+ if(tier==='中体量（1万~10万）')score+=0.6;
+ if(hot==='热门宏观/国际议题')score+=0.7;
+ if(isDaily)score-=2.2;
+ const level = score>=5.2?2:(score>=2.6?1:0);
+ const names=['低效(0)','常规(1)','爆款(2)'];
+ const desc=['低于同账号历史 Q25 区间，不建议优先投入采编资源','处于同账号历史常规区间，按常规排期由编辑决定','高于同账号历史 Q75 区间，建议进入编辑优先复核队列'];
+ const el=document.getElementById('level');el.className='level l'+level;el.textContent=names[level];
+ document.getElementById('vtitle').textContent=desc[level];
+ document.getElementById('vsub').textContent=(note?note+' · ':'')+'输入：'+t.slice(0,48)+(t.length>48?'…':'')+' ｜ '+form+' ｜ '+tier+' ｜ '+hot;
+ document.getElementById('basis').innerHTML =
+  '<li><b>新闻/公共价值词</b>：'+(hits.length?hits.join('、'):'未命中显式议题词')+'（'+hits.length+' 个）</li>'+
+  '<li><b>表达风格</b>：'+(strong.length?'强情绪/悬念表达（'+strong.slice(0,4).join('、')+'）':'平实表达')+'</li>'+
+  '<li><b>标题结构与长度</b>：'+t.length+' 字；'+(isDaily?'命中日更栏目模板特征':'非固定模板标题')+'</li>'+
+  '<li><b>账号上下文</b>：'+tier+'；'+hot+'（均来自发布前信息）</li>';
+ document.getElementById('steps').innerHTML =
+  '<li>L1 仅上下文：<b>0.308</b> Macro-F1（历史中位数 + 时段 + 形式）</li>'+
+  '<li>L2 加标题：<b>0.385</b>（+0.077，新闻学结构与词特征）</li>'+
+  '<li>L3 加封面：<b>0.412</b>（+0.027，40 维视觉 PCA 10 维，弱辅助）</li>'+
+  '<li>相对最笨基线 L0（0.208）：<b>+0.204</b>；爆款档 P 0.297 (38/128) / R 0.400 (38/95)</li>';
+ const risks=[];
+ let light=false;
+ if(strong.length>=2||strong.includes('！')||hot==='热门宏观/国际议题'){
+  risks.push('<b>强情绪/悬念高估风险</b>：该子群体在锁死测试集上误报率 <b>0.417</b>（25/60），显著高于平实表达 0.263；示例「一场全球加息风暴…」真实常规却被判爆款。建议降低模型采纳权重。');
+ }
+ if(PUBLIC.some(w=>t.includes(w))){
+  risks.push('<b>公共利益/合规禁区</b>：涉及公共安全、突发事件或监管议题，<b>一律由编辑人工拍板</b>，模型分数不作为放行或否决依据。');
+ }
+ if(isDaily){risks.push('<b>日更栏目模板弱信号</b>：固定栏目标题文本信号极弱，系统性归入常规档，须人工判断是否含突发增量。');}
+ if(level===2){risks.push('<b>误报成本提示</b>：128 条爆款预警中 90 条为误报（70.3%），本条须编辑确认后才可排期，不得自动放行。');}
+ if(level===0&&hits.length>=3){risks.push('<b>漏报兜底</b>：全测试集 95 条真爆款中 57 条未被判为爆款，含高公共价值词时请人工优先复核。');}
+ if(tier!=='中体量（1万~10万）'){risks.push('<b>体量外推限制</b>：大体量 n=2、小体量 n=37，分组结论样本不足，不可外推。');}
+ if(!risks.length){light=true;risks.push('当前未触发高风险规则，仍须编辑确认；账号改版或栏目调整期须重新校准历史基准。');}
+ const r=document.getElementById('risk');r.className=light?'risk light':'risk';
+ document.getElementById('risklist').innerHTML=risks.map(x=>'<li>'+x+'</li>').join('');
+ document.getElementById('out').classList.add('show');
+}
+</script>
+</body></html>

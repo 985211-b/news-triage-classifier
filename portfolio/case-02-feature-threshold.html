@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<title>个人求职作品集案例页 · 特征与阈值策略</title>
+<style>
+@page{size:A4;margin:12mm 13mm}
+*{box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:#1f2937;font-size:9.4px;line-height:1.55;margin:0}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1e40af;padding-bottom:8px;margin-bottom:10px}
+.hd h1{font-size:17px;margin:0 0 3px;color:#111827;letter-spacing:.3px}
+.hd .sub{font-size:10px;color:#4b5563}
+.tag{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:20px;padding:3px 10px;font-size:9px;font-weight:600;white-space:nowrap}
+h2{font-size:10.5px;color:#1e40af;margin:0 0 5px;padding-left:7px;border-left:3px solid #2563eb;line-height:1.2}
+section{margin-bottom:9px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box{background:#f8fafc;border:1px solid #e5e7eb;border-radius:7px;padding:7px 9px}
+.box b{color:#111827}
+.flow{display:flex;align-items:stretch;gap:5px}
+.node{flex:1;background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:6px 7px;text-align:center}
+.node .t{font-weight:700;color:#1e40af;font-size:9.6px;display:block;margin-bottom:2px}
+.node.human{background:#ecfdf5;border-color:#a7f3d0}
+.node.human .t{color:#047857}
+.node small{color:#4b5563;line-height:1.4;display:block}
+.arrow{align-self:center;color:#94a3b8;font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:5px}
+.k{background:#f8fafc;border:1px solid #e5e7eb;border-top:3px solid #2563eb;border-radius:6px;padding:6px 7px}
+.k .n{font-size:15px;font-weight:800;color:#1e40af;line-height:1.1}
+.k .l{font-size:8.5px;color:#4b5563;margin-top:2px}
+.star{background:#f8fafc;border:1px solid #e5e7eb;border-radius:7px;padding:7px 9px}
+.star div{margin:2px 0}
+.star em{font-style:normal;font-weight:700;color:#1e40af;display:inline-block;width:42px}
+.demo{display:flex;gap:10px;align-items:center;background:#f8fafc;border:1px solid #e5e7eb;border-radius:7px;padding:7px 9px}
+.qr{width:52px;height:52px;background:#fff;border:1px dashed #94a3b8;border-radius:5px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:7.5px;color:#6b7280;flex:none}
+a{color:#1e40af}
+.foot{margin-top:8px;padding-top:6px;border-top:1px solid #e5e7eb;color:#9ca3af;font-size:8px;line-height:1.4}
+</style></head><body>
+
+<div class="hd">
+ <div><h1>个人求职作品集案例页 · AI 策略产品经理</h1>
+ <div class="sub">新闻选题潜力初筛分类器（3 人组）　|　本人模块：阶梯特征工程与误判代价阈值　|　姓名：【本人填写】</div></div>
+ <div class="tag">投递岗位定向版 · 02</div>
+</div>
+
+<section><h2>1　对标岗位与业务痛点</h2>
+<div class="grid2"><div class="box">
+<b>目标岗位</b>：AI 策略产品经理（内容治理 / 机审策略）。
+<b>真实 JD 依据</b>：猎聘「AI 策略产品经理（机审&电商内容治理）」要求「将业务规则、专家经验转化为可执行的模型策略……持续提升审核准确率、召回率和整体治理效率」（<a href="https://www.liepin.com/a/81087093.shtml">来源</a>）；腾讯「智能审核平台产品经理」要求「定义核心指标体系（准确率、召回率、人效比、降量率）」（<a href="https://jobs.niuqizp.com/job-vwk55MaaM.html">来源</a>）。
+</div><div class="box">
+<b>业务决策难题</b>：选题初筛的两类错误代价不对称——漏判真爆款意味着错失选题机会（代价 3~4），误判低效为爆款只浪费核实与排期成本（代价 1~2）。只看 Macro-F1 或Accuracy 会系统性压低高价值选题召回，无法对齐岗位目标。
+</div></div></section>
+
+<section><h2>2　系统方案与人机分工</h2>
+<div class="flow">
+ <div class="node"><span class="t">发布前输入</span><small>账号历史上下文 + 时段 / 时长<br>标题新闻学结构特征<br>封面 40 维视觉 → PCA 10 维</small></div>
+ <div class="arrow">→</div>
+ <div class="node"><span class="t">L3 初筛 + 代价阈值</span><small>有序嵌套：h1 判 Y≥1<br>h2 在 Y≥1 上判 Y=2<br>t1=0.0, t2=-0.4（OOF 搜索）</small></div>
+ <div class="arrow">→</div>
+ <div class="node human"><span class="t">编辑人工拍板</span><small>强情绪 / 悬念标题降权采纳<br>高价值选题优先复核<br>突发与合规风险一律人工</small></div>
+</div></section>
+
+<section><h2>3　可核查的量化实证（锁死测试集 402 条）</h2>
+<div class="kpi">
+ <div class="k"><div class="n">0.308→0.412</div><div class="l">Macro-F1<br>L1 仅上下文 → L3 加标题+封面</div></div>
+ <div class="k"><div class="n">+0.204</div><div class="l">相对最笨基线<br>L0 多数类 0.208</div></div>
+ <div class="k"><div class="n">0.8041→0.7641</div><div class="l">OOF 岗位期望代价<br>代价矩阵 [[0,1,2],[1,0,1],[4,3,0]]</div></div>
+ <div class="k"><div class="n">90 / 57</div><div class="l">爆款口径误报 / 漏报条数<br>爆款 P 0.297 (38/128) · R 0.400 (38/95)</div></div>
+</div>
+<div class="box"><b>折算复核工作量</b>：模型在 402 条中给出 128 条「爆款」预警，其中 38 条为真爆款、<b>90 条为误报</b>，即编辑每处理 128 条预警需回筛 90 条（70.3%）；另有 <b>57 条真爆款被判为常规/低效</b>，需靠人工优先复核兜底。测试集期望代价 0.9478，低于多数类基线 1.0174；开发集 CV5 = 0.482±0.012。</div></section>
+
+<section><h2>4　本人独立攻克的关键难题（STAR）</h2>
+<div class="star">
+<div><em>S 情境</em>初版仅用账号上下文（L1）时，常规类召回为 0（0/183），爆款档精确率仅 0.276（82/297），大量非爆款被高估为爆款；而按默认阈值又会漏掉高代价的真爆款。</div>
+<div><em>T 任务</em>在只用发布前信息的硬约束下，建立可解释的阶梯特征方案，并把决策阈值对齐岗位非对称误判代价。</div>
+<div><em>A 行动</em>依次叠加标题新闻学结构特征与 40 维封面视觉（开发集内标准化后 PCA 降为 10 维）；向量器/Scaler/PCA/阈值全部只在开发集 5 折内拟合；按代价矩阵在开发集 OOF 上网格搜索，将 h2 阈值下调至 t2=-0.4 以放宽爆款判定，而非继续追 F1。</div>
+<div><em>R 结果</em>Macro-F1 0.308→0.412（+0.104），常规类召回 0→0.388，爆款误报支持数 297→128；OOF 期望代价由默认阈值 0.8041 降至 0.7641。明确取舍：OOF Macro-F1 由 0.512 降为 0.482（约 0.029），换来更高爆款召回，因为漏报代价 3~4 远高于误报 1~2；同时确认封面只是弱辅助信号，不解释为爆款因果。</div>
+</div></section>
+
+<section><h2>5　实机演示入口</h2>
+<div class="demo"><div class="qr">录屏后<br>粘贴二维码</div>
+<div><b>交互演示页</b>：随仓库附 <code>portfolio/demo.html</code>（输入选题 → 实时输出三档判定、依据与人工复核风险提示）。<br>
+<b>演示短片</b>：45–60 秒实机录屏 <code>portfolio/实机演示_60秒.mp4</code>（待本人录制后放入同目录并替换二维码）。<br>
+<b>一键复现</b>：<code>python scripts/14_model_v2.py</code>；阶梯对照与阈值搜索代码见研究包脚本，指标见 <code>MODEL_CARD.md</code>。</div></div></section>
+
+<div class="foot">诚信声明：本页全部数字来自小组真实锁死测试集与开发集 OOF 评测，未虚构或夸大；20 条盲测结果须由本人独立作答并留存时间戳凭证后方可补入。※ 本页 STAR 依据小组公开记录整理为草稿，投递前请本人核对并补写亲历细节与署名。</div>
+</body></html>

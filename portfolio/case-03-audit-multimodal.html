@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<title>个人求职作品集案例页 · 多模态复核与公平性审计</title>
+<style>
+@page{size:A4;margin:12mm 13mm}
+*{box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:#1f2937;font-size:9.4px;line-height:1.55;margin:0}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1e40af;padding-bottom:8px;margin-bottom:10px}
+.hd h1{font-size:17px;margin:0 0 3px;color:#111827;letter-spacing:.3px}
+.hd .sub{font-size:10px;color:#4b5563}
+.tag{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:20px;padding:3px 10px;font-size:9px;font-weight:600;white-space:nowrap}
+h2{font-size:10.5px;color:#1e40af;margin:0 0 5px;padding-left:7px;border-left:3px solid #2563eb;line-height:1.2}
+section{margin-bottom:9px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box{background:#f8fafc;border:1px solid #e5e7eb;border-radius:7px;padding:7px 9px}
+.box b{color:#111827}
+.flow{display:flex;align-items:stretch;gap:5px}
+.node{flex:1;background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:6px 7px;text-align:center}
+.node .t{font-weight:700;color:#1e40af;font-size:9.6px;display:block;margin-bottom:2px}
+.node.human{background:#ecfdf5;border-color:#a7f3d0}
+.node.human .t{color:#047857}
+.node small{color:#4b5563;line-height:1.4;display:block}
+.arrow{align-self:center;color:#94a3b8;font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:5px}
+.k{background:#f8fafc;border:1px solid #e5e7eb;border-top:3px solid #2563eb;border-radius:6px;padding:6px 7px}
+.k .n{font-size:15px;font-weight:800;color:#1e40af;line-height:1.1}
+.k .l{font-size:8.5px;color:#4b5563;margin-top:2px}
+.star{background:#f8fafc;border:1px solid #e5e7eb;border-radius:7px;padding:7px 9px}
+.star div{margin:2px 0}
+.star em{font-style:normal;font-weight:700;color:#1e40af;display:inline-block;width:42px}
+.demo{display:flex;gap:10px;align-items:center;background:#f8fafc;border:1px solid #e5e7eb;border-radius:7px;padding:7px 9px}
+.qr{width:52px;height:52px;background:#fff;border:1px dashed #94a3b8;border-radius:5px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:7.5px;color:#6b7280;flex:none}
+a{color:#1e40af}
+.foot{margin-top:8px;padding-top:6px;border-top:1px solid #e5e7eb;color:#9ca3af;font-size:8px;line-height:1.4}
+</style></head><body>
+
+<div class="hd">
+ <div><h1>个人求职作品集案例页 · 数据编辑 / 内容质量治理</h1>
+ <div class="sub">新闻选题潜力初筛分类器（3 人组）　|　本人模块：封面多模态人工复核、分组误差审计与边界规则　|　姓名：【本人填写】</div></div>
+ <div class="tag">投递岗位定向版 · 03</div>
+</div>
+
+<section><h2>1　对标岗位与业务痛点</h2>
+<div class="grid2"><div class="box">
+<b>目标岗位</b>：数据编辑 / 内容质量治理（人机协同质检）。
+<b>真实 JD 依据</b>：淘天集团「AI 审核/标注产品经理」要求「设计 AI 预标注、智能审核、自动质检、人机协同、结果回流等能力……提升生产效率与交付质量」（<a href="https://jinliqiuzhi.com/jobs/1214761.html">来源</a>）；内容运营岗要求「把控内容质量标准、建立内容创作 SOP」（<a href="https://www.zhipin.com/job_detail/328c401705375ba50nd-2tq1E1NQ.html">来源</a>）。
+</div><div class="box">
+<b>业务决策难题</b>：模型整体 Macro-F1 看起来可用，但不同账号体量、议题热度与表达风格的子群体误差可能高度不均；若放任「强情绪标题」直接过审，会造成系统性误报并挤占编辑工位，且封面这类高颜值信号容易被误当作爆款因果。
+</div></div></section>
+
+<section><h2>2　系统方案与人机分工</h2>
+<div class="flow">
+ <div class="node"><span class="t">输入 + 风险标签</span><small>发布前文本 / 上下文 / 封面 40 维<br>同步给出表达风格与议题分组<br>标注子群体风险等级</small></div>
+ <div class="arrow">→</div>
+ <div class="node"><span class="t">初筛 + 分组降权</span><small>L3 三档判定<br>强情绪 / 悬念表达降低采纳权重<br>输出误报与漏报风险提示</small></div>
+ <div class="arrow">→</div>
+ <div class="node human"><span class="t">编辑人工拍板</span><small>突发 / 公共利益 / 伦理合规禁区<br>高价值选题优先复核<br>改版期重校基准并回流错例</small></div>
+</div></section>
+
+<section><h2>3　可核查的量化实证（锁死测试集 402 条）</h2>
+<div class="kpi">
+ <div class="k"><div class="n">18 / 18</div><div class="l">封面人工复核吻合数<br>每档分层抽 6 张</div></div>
+ <div class="k"><div class="n">0.417 vs 0.263</div><div class="l">误报率：强情绪/悬念<br>vs 平实表达</div></div>
+ <div class="k"><div class="n">0.343 vs 0.253</div><div class="l">误报率：热门宏观/国际<br>vs 民生/非热门议题</div></div>
+ <div class="k"><div class="n">0.412</div><div class="l">L3 Macro-F1（基线 0.208）<br>爆款召回 38/95 · 漏报 57 条</div></div>
+</div>
+<div class="box"><b>口径</b>：FPR = 非爆款(y&lt;2)被判爆款(yp=2)比例；FNR = 真爆款(y=2)未被判爆款(yp&lt;2)比例。按表达风格分组，强情绪/悬念误报 25/60、平实表达误报 65/247；按议题热度分组，热门宏观/国际误报 47/137、民生/非热门误报 43/170。全部条目可在 <code>实验报告_v2.html</code> 与 <code>MODEL_CARD.md</code> 核查。</div></section>
+
+<section><h2>4　本人独立攻克的关键难题（STAR）</h2>
+<div class="star">
+<div><em>S 情境</em>初版把封面 40 维视觉特征当作重要增益来源；但人工复核 18 张封面时发现，同一 UP 主高度依赖固定模板（信息差CAP 纯黑底+黄色大字，亮度 0.089~0.093、红占比 0；郎咸平深色西装+左侧竖标），自动特征虽与人眼 18/18 吻合，却只识别「账号模板身份」。</div>
+<div><em>T 任务</em>判断封面特征是否应继续加权，并找出系统在不同子群体上的系统性偏差，划定人工兜底禁区。</div>
+<div><em>A 行动</em>否决「封面是爆款强信号」的初版假设，将封面降为弱辅助信号（PCA 10 维）；按账号体量、议题热度、表达风格三维度做分组 FPR/FNR 审计，对强情绪/悬念表达降低模型采纳权重；整理 24 条典型错例并写明未采到的混杂因素（推荐流分发、封面与标题协同、搜索排序采样偏差），设人工拍板底线。</div>
+<div><em>R 结果</em>量化确认强情绪误报率 0.417 显著高于平实 0.263，各子群体漏报率普遍高于误报率（总体爆款召回 38/95）；大体量仅 2 条、小体量 37 条样本不足，明确不可外推到极端体量账号；形成可执行的禁区规则——涉及突发事件、重大公共利益、伦理与合规风险一律不以模型分数放行或否决，账号改版期必须重校历史基准。</div>
+</div></section>
+
+<section><h2>5　实机演示入口</h2>
+<div class="demo"><div class="qr">录屏后<br>粘贴二维码</div>
+<div><b>交互演示页</b>：随仓库附 <code>portfolio/demo.html</code>（输入选题 → 输出三档判断、判断依据与人工复核风险提示，含强情绪风险提示演示）。<br>
+<b>演示短片</b>：45–60 秒实机录屏 <code>portfolio/实机演示_60秒.mp4</code>（待本人录制后放入同目录并替换二维码）。<br>
+<b>核查材料</b>：<code>封面人工复核记录.csv</code>（18 条）、<code>实验报告_v2.html</code> 第五至七节、<code>20条盲测凭证工具.html</code>。</div></div></section>
+
+<div class="foot">诚信声明：本页全部数字来自小组真实锁死测试集与封面人工复核记录，未虚构或夸大；20 条盲测须由本人独立作答并留存时间戳凭证后方可补入。※ 本页 STAR 依据小组公开记录整理为草稿，投递前请本人核对并补写亲历细节与署名。</div>
+</body></html>
